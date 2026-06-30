@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Micah Okwute — Copywriter & Brand Content Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #162438;
+    --cream: #F5EDD6;
+    --cream-dark: #EDE0C4;
+    --amber: #E8A020;
+    --amber-dim: #C4841A;
+    --slate: #8A9BB0;
+    --white: #FFFFFF;
+    --body-dark: #2C3E50;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,32,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--amber); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--slate); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(232,160,32,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 1.6rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .hero-name span { color: var(--amber); }
+
+  .typewriter-wrap {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0.85;
+    min-height: 3rem;
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .cursor {
+    display: inline-block; width: 3px; height: 1.1em;
+    background: var(--amber); animation: blink 0.9s steps(1) infinite;
+    flex-shrink: 0; vertical-align: middle;
+  }
+  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+  .hero-sub {
+    max-width: 520px;
+    color: var(--slate); font-size: 0.95rem; line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block; padding: 0.85rem 2.2rem;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; transition: all 0.25s; cursor: pointer;
+  }
+  .btn-primary { background: var(--amber); color: var(--navy); border: 2px solid var(--amber); }
+  .btn-primary:hover { background: transparent; color: var(--amber); }
+  .btn-outline { background: transparent; color: var(--cream); border: 2px solid rgba(245,237,214,0.3); }
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(232,160,32,0.2);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--slate); margin-top: 0.3rem; letter-spacing: 0.06em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-cream { background: var(--cream); color: var(--body-dark); }
+  .section-navy { background: var(--navy-mid); }
+
+  .section-eyebrow {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-cream .section-title { color: var(--navy); }
+  .section-navy .section-title { color: var(--white); }
+  .section-sub {
+    max-width: 560px; font-size: 0.95rem;
+    color: var(--slate); line-height: 1.7; margin-bottom: 3.5rem;
+  }
+  .section-cream .section-sub { color: #5A6D80; }
+
+  /* WORK SAMPLES */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .work-card {
+    background: var(--navy);
+    border: 1px solid rgba(232,160,32,0.15);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--amber);
+    box-shadow: 0 12px 40px rgba(232,160,32,0.12);
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--amber);
+    background: rgba(232,160,32,0.1);
+    padding: 0.25rem 0.7rem; border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.8rem; line-height: 1.3;
+  }
+  .card-copy {
+    font-size: 0.88rem; color: var(--slate);
+    line-height: 1.7; margin-bottom: 1.4rem;
+  }
+  .card-copy em {
+    font-style: italic; color: var(--cream); opacity: 0.85;
+  }
+  .card-result {
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--amber); letter-spacing: 0.06em;
+    border-top: 1px solid rgba(232,160,32,0.2);
+    padding-top: 1rem; margin-top: auto;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-body { font-size: 0.95rem; color: #5A6D80; line-height: 1.8; }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-body strong { color: var(--navy); }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem;
+  }
+  .skill-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(13,27,42,0.2);
+    border-radius: 2px; color: var(--navy);
+    background: var(--cream-dark);
+  }
+  .about-right {
+    background: var(--navy);
+    border-radius: 4px; padding: 2.5rem;
+    border: 1px solid rgba(232,160,32,0.15);
+  }
+  .about-right .section-title { color: var(--white); font-size: 1.6rem; }
+  .exp-item { margin-bottom: 1.8rem; padding-bottom: 1.8rem; border-bottom: 1px solid rgba(232,160,32,0.1); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-role { font-weight: 600; font-size: 0.9rem; color: var(--white); }
+  .exp-place { font-size: 0.8rem; color: var(--amber); margin: 0.2rem 0; }
+  .exp-dates { font-size: 0.75rem; color: var(--slate); }
+
+  /* CHANNELS */
+  .channels-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;
+  }
+  .channel-card {
+    padding: 1.8rem 1.5rem;
+    border: 1px solid rgba(245,237,214,0.08);
+    border-radius: 4px;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .channel-card:hover { border-color: var(--amber); background: rgba(232,160,32,0.04); }
+  .channel-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .channel-name { font-weight: 600; font-size: 0.9rem; color: var(--white); margin-bottom: 0.4rem; }
+  .channel-desc { font-size: 0.8rem; color: var(--slate); line-height: 1.6; }
+
+  /* TESTIMONIAL / QUOTE BLOCK */
+  .quote-block {
+    text-align: center; max-width: 760px; margin: 0 auto;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 0.6;
+    color: var(--amber); opacity: 0.4;
+    margin-bottom: 1.5rem;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-style: italic; color: var(--white); line-height: 1.6;
+    margin-bottom: 1.8rem;
+  }
+  .quote-attr { font-size: 0.8rem; color: var(--slate); letter-spacing: 0.08em; }
+
+  /* CONTACT */
+  .contact-inner {
+    max-width: 600px; margin: 0 auto; text-align: center;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--amber);
+    text-decoration: none; border-bottom: 1px solid var(--amber);
+    padding-bottom: 0.2rem; margin-bottom: 2.5rem;
+    transition: opacity 0.2s;
+  }
+  .contact-email:hover { opacity: 0.75; }
+  .contact-meta { font-size: 0.82rem; color: var(--slate); margin-top: 1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(232,160,32,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--slate);
+  }
+  footer a { color: var(--amber); text-decoration: none; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Micah Okwute</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#channels">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Copywriter &amp; Brand Content Strategist</p>
+  <h1 class="hero-name">Micah <span>Okwute.</span></h1>
+  <div class="typewriter-wrap">
+    <span id="typewriter"></span><span class="cursor"></span>
+  </div>
+  <p class="hero-sub">
+    I craft words that move people and metrics — email campaigns, ad copy, landing pages, social content, and brand narratives built for consumer brands that want to be remembered.
+  </p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary">See My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years in Copy &amp; Content</div>
+    </div>
+    <div>
+      <div class="stat-num">6</div>
+      <div class="stat-label">Channels Covered</div>
+    </div>
+    <div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Ad Variations / Month</div>
+    </div>
+    <div>
+      <div class="stat-num">EST</div>
+      <div class="stat-label">Hours Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="section-cream" id="work">
+  <div class="reveal">
+    <p class="section-eyebrow" style="color:var(--amber-dim)">Portfolio</p>
+    <h2 class="section-title">Copy That Works As Hard As You Do</h2>
+    <p class="section-sub">Samples across the channels that matter — each one built around a clear objective, a defined audience, and a reason to act.</p>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card reveal">
+      <span class="card-tag">Email Campaign</span>
+      <h3 class="card-title">Win-Back Email — Lapsed Customers</h3>
+      <p class="card-copy">
+        <em>Subject: "We've been thinking about you (and so has your wishlist)"</em><br><br>
+        A re-engagement sequence for a lifestyle brand targeting customers dormant for 90+ days. The opening line references their last browse session to feel personal, not automated. Three-email arc: curiosity → social proof → urgency. Each email has one CTA, no clutter.
+      </p>
+      <div class="card-result">📈 Strategy: Curiosity → Value → Scarcity arc for maximum re-engagement</div>
+    </div>
+
+    <div class="work-card reveal">
+      <span class="card-tag">Meta Ad Copy</span>
+      <h3 class="card-title">Skincare Launch — 3-Variation Test Set</h3>
+      <p class="card-copy">
+        <em>V1 (Pain): "Tired of products that promise and disappear?"</em><br>
+        <em>V2 (Identity): "This is what your skin looks like, taken care of."</em><br>
+        <em>V3 (Social proof): "47,000 women switched. Here's why they stayed."</em><br><br>
+        Three distinct hooks for A/B testing — pain point, identity, and proof — same product, same CTA, three different conversion levers.
+      </p>
+      <div class="card-result">🧪 Built for A/B testing: 3 emotional angles, single CTA variable</div>
+    </div>
+
+    <div class="work-card reveal">
+      <span class="card-tag">Landing Page</span>
+      <h3 class="card-title">DTC Apparel — New Collection Drop</h3>
+      <p class="card-copy">
+        <em>Hero: "Designed for where you're going. Built to last getting there."</em><br><br>
+        Full landing page structure for a capsule collection launch: hero statement → brand promise → product descriptions with embedded storytelling → social proof block → FAQ that pre-handles objections → final CTA. Every section earns the next scroll.
+      </p>
+      <div class="card-result">🛍 Conversion-first structure: objection handling baked into every section</div>
+    </div>
+
+    <div class="work-card reveal">
+      <span class="card-tag">SMS Campaign</span>
+      <h3 class="card-title">Flash Sale — 3-Message SMS Sequence</h3>
+      <p class="card-copy">
+        <em>T-24hrs: "Tomorrow only. 30% off everything. Set your alarm. 🔔"</em><br>
+        <em>Launch: "It's live. 30% off — today only. [link] Don't say we didn't warn you."</em><br>
+        <em>T-2hrs: "2 hours left. Clock's ticking. ⏳ [link]"</em><br><br>
+        Three-message arc timed around urgency windows. Each under 160 characters. Brand voice stays casual and human — never spammy.
+      </p>
+      <div class="card-result">⚡ 160-char discipline: urgency without noise</div>
+    </div>
+
+    <div class="work-card reveal">
+      <span class="card-tag">Google Ads</span>
+      <h3 class="card-title">Search Ad — Premium Home Goods Brand</h3>
+      <p class="card-copy">
+        <em>Headline 1: "Furniture That Lasts Decades"</em><br>
+        <em>Headline 2: "Free Delivery on Orders Over $150"</em><br>
+        <em>Headline 3: "Shop the New Arrivals Collection"</em><br>
+        <em>Description: "Handcrafted pieces built for real homes and real life. Discover timeless design with a 5-year guarantee."</em><br><br>
+        Headline rotation built to cover intent (quality), conversion (offer), and discovery — all within Google's character limits.
+      </p>
+      <div class="card-result">🎯 Intent-matched: quality + offer + discovery in one ad unit</div>
+    </div>
+
+    <div class="work-card reveal">
+      <span class="card-tag">Brand Voice</span>
+      <h3 class="card-title">Voice Guide — Consumer Wellness Brand</h3>
+      <p class="card-copy">
+        Developed a brand voice framework defining tone (warm but direct), vocabulary (what the brand says vs. never says), and channel adaptations — how the voice shifts from email to Instagram to product packaging. Includes do/don't examples for in-house and agency teams to apply consistently.
+      </p>
+      <div class="card-result">🗣 Consistency engine: one voice, every touchpoint</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE BLOCK -->
+<section class="section-navy" style="padding: 5rem 4rem;">
+  <div class="quote-block reveal">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Good copy doesn't sound like marketing. It sounds like the thought the reader was about to have — then shows them exactly where to go next.</p>
+    <p class="quote-attr">— Micah Okwute, on conversion copywriting</p>
+  </div>
+</section>
+
+<!-- CHANNELS / SERVICES -->
+<section class="section-navy" id="channels">
+  <div class="reveal">
+    <p class="section-eyebrow">What I Do</p>
+    <h2 class="section-title">Every Channel. One Voice.</h2>
+    <p class="section-sub">I write across the full digital marketing stack — from the first impression to the final conversion.</p>
+  </div>
+  <div class="channels-grid">
+    <div class="channel-card reveal">
+      <div class="channel-icon">✉️</div>
+      <div class="channel-name">Email Campaigns</div>
+      <div class="channel-desc">Subject lines, body copy, CTAs, and lifecycle sequences that drive opens, clicks, and conversions.</div>
+    </div>
+    <div class="channel-card reveal">
+      <div class="channel-icon">📱</div>
+      <div class="channel-name">Paid Social Ads</div>
+      <div class="channel-desc">Meta ad copy variations built for A/B testing — hooks, pain points, proof, identity angles.</div>
+    </div>
+    <div class="channel-card reveal">
+      <div class="channel-icon">🔍</div>
+      <div class="channel-name">Google Ads</div>
+      <div class="channel-desc">Search copy and sitelinks optimised for intent-matching, quality scores, and click-through rates.</div>
+    </div>
+    <div class="channel-card reveal">
+      <div class="channel-icon">🌐</div>
+      <div class="channel-name">Web & Landing Pages</div>
+      <div class="channel-desc">Product descriptions, homepage copy, and landing pages that balance story with conversion architecture.</div>
+    </div>
+    <div class="channel-card reveal">
+      <div class="channel-icon">💬</div>
+      <div class="channel-name">SMS & Social</div>
+      <div class="channel-desc">Punchy, platform-native messaging for Instagram, TikTok, Facebook, and SMS campaigns.</div>
+    </div>
+    <div class="channel-card reveal">
+      <div class="channel-icon">🎙️</div>
+      <div class="channel-name">Brand Voice</div>
+      <div class="channel-desc">Voice and tone guides that keep your messaging consistent across every team and touchpoint.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-cream" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="section-eyebrow" style="color:var(--amber-dim)">About</p>
+      <h2 class="section-title">The Writer Behind the Words</h2>
+      <div class="about-body">
+        <p>I'm <strong>Micah Okwute</strong>, a Nigerian copywriter and brand content strategist with 2+ years of experience writing high-performance copy for AI-driven content platforms and digital marketing campaigns.</p>
+        <p>My background spans <strong>email marketing, Meta and Google ad copy, landing pages, SMS, social media, and brand voice development</strong>. I've produced copy at volume — 50+ ad variations in a month — and at depth, building brand voice frameworks that keep teams aligned across every channel.</p>
+        <p>Alongside my content work, I'm completing a <strong>degree in Nursing Science</strong> at the University of Maiduguri — which has sharpened my precision, research discipline, and ability to translate complex ideas into language anyone can act on.</p>
+        <p>I'm based in <strong>Nigeria</strong>, fully remote-ready, and available during US Eastern business hours.</p>
+      </div>
+      <div class="skills-list">
+        <span class="skill-tag">Email Copy</span>
+        <span class="skill-tag">Meta Ads</span>
+        <span class="skill-tag">Google Ads</span>
+        <span class="skill-tag">Landing Pages</span>
+        <span class="skill-tag">SMS Marketing</span>
+        <span class="skill-tag">Brand Voice</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Social Media</span>
+        <span class="skill-tag">AI Content</span>
+        <span class="skill-tag">Storytelling</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="about-right">
+        <h3 class="section-title" style="margin-bottom:1.8rem;">Experience</h3>
+        <div class="exp-item">
+          <div class="exp-role">Copywriter & AI Content Evaluator</div>
+          <div class="exp-place">Outlier AI</div>
+          <div class="exp-dates">2023 – Present</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Copywriter & AI Content Evaluator</div>
+          <div class="exp-place">Mecor AI</div>
+          <div class="exp-dates">2022 – 2023</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Social Media Specialist & Content Strategist</div>
+          <div class="exp-place">NovaMind Digital Agency</div>
+          <div class="exp-dates">2021 – 2022</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Marketing Team Lead (Volunteer)</div>
+          <div class="exp-place">TEDx BulumkutuEd, Maiduguri</div>
+          <div class="exp-dates">2021 – 2022</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">B.Sc. Nursing Science (In Progress)</div>
+          <div class="exp-place">University of Maiduguri</div>
+          <div class="exp-dates">Expected 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-navy" id="contact" style="text-align:center;">
+  <div class="contact-inner reveal">
+    <p class="section-eyebrow">Let's Work Together</p>
+    <h2 class="section-title" style="color:var(--white)">Ready When You Are</h2>
+    <p class="section-sub" style="margin: 0 auto 2.5rem; text-align:center;">
+      If you're building a consumer brand that needs copy that actually converts, let's talk.
+      I'm available for full-time remote roles and project-based work.
+    </p>
+    <a href="mailto:micahokwute@email.com" class="contact-email">micahokwute@email.com</a>
+    <div>
+      <a href="#" class="btn btn-primary" style="margin-right:0.8rem;">Download Resume</a>
+      <a href="https://linkedin.com/in/micahokwute" class="btn btn-outline" target="_blank">LinkedIn</a>
+    </div>
+    <p class="contact-meta">📍 Nigeria &nbsp;|&nbsp; ⏰ Available 9 AM – 5 PM EST &nbsp;|&nbsp; ✅ Open to Remote Opportunities</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2024 Ojochogwu Micah Okwute</span>
+  <span>Copywriter & Brand Content Strategist — Nigeria</span>
+</footer>
+
+<script>
+// Typewriter effect
+const phrases = [
+  "Subject lines that get opened.",
+  "Ad copy that stops the scroll.",
+  "Landing pages that convert.",
+  "Brand voice that gets remembered.",
+  "Campaigns that drive results."
+];
+let phraseIndex = 0, charIndex = 0, deleting = false;
+const el = document.getElementById('typewriter');
+
+function type() {
+  const current = phrases[phraseIndex];
+  if (!deleting) {
+    el.textContent = current.slice(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === current.length) {
+      deleting = true;
+      setTimeout(type, 2000);
+      return;
+    }
+  } else {
+    el.textContent = current.slice(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      deleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+  }
+  setTimeout(type, deleting ? 45 : 75);
+}
+type();
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
